@@ -5,6 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PrimeVisualizer"
         mc:Ignorable="d"
+        MouseWheel="Window_MouseWheel"
         Title="Prime Visualizer" Height="600" Width="800">
   <Grid Margin="10">
     <Grid.RowDefinitions>
@@ -18,8 +19,19 @@
       <TextBox x:Name="MinBox" Width="60" Text="1"/>
 
       <TextBlock Text="Max:" Margin="20 0 5 0" VerticalAlignment="Center"/>
-      <TextBox x:Name="MaxBox" Width="60" Text="1456"/>
+      <TextBox x:Name="MaxBox" Width="60" Text="50000"/>
+      <Button Content="Export" Width="100" Margin="20 0 0 0" Click="ExportButton_Click"/>
     </StackPanel>
-    <Canvas x:Name="DrawArea" Background="#F4D394" Grid.Row="1" />
+    <ScrollViewer Grid.Row="1"
+              HorizontalScrollBarVisibility="Auto"
+              VerticalScrollBarVisibility="Auto">
+      <Grid>
+        <Grid.LayoutTransform>
+          <ScaleTransform x:Name="ZoomTransform" ScaleX="1" ScaleY="1"/>
+        </Grid.LayoutTransform>
+
+        <Canvas x:Name="DrawArea" Background="#F4D394"/>
+      </Grid>
+    </ScrollViewer>
   </Grid>
 </Window>
